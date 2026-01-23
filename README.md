@@ -1,25 +1,32 @@
 # Conformal Mapper
 
-**WARNING: This is a purely vibe-coded repo. It is subsloptimal. I make no guarantees about anything; use at your own peril. The standard caveats apply. If symptoms persist, etc.** 
+**WARNING: This is a purely vibe-coded repo. It is subsloptimal. I make no guarantees about anything; use at your own peril. The standard caveats apply. If symptoms persist, etc.**
 
 ## What
 
-Applies conformal (angle-preserving) mappings to images, creating a new image with those transformations applied, and (optinally) an animation of the process. (Also, technically the last two transformations are not actually conformal, but they're here now so)
+Applies conformal (angle-preserving) mappings to images, creating a new image with those transformations applied, and (optinally) an animation of the process. (Also, technically the last two transformations are not actually conformal, but they're here now so).
+
+![Example transformation animation](assets/transformation.gif)
 
 ## Available Mappings
 
-- **mobius** - Mobius transformation
-- **spiral** - Logarithmic spiral
-- **joukowski** - Joukowski airfoil transformation
-- **exp** - Complex exponential
-- **log** - Complex logarithm
-- **power** - Power mapping (z^n)
-- **sin** - Complex sine
-- **inversion** - Circle inversion (1/z)
-- **swirl** - Swirl distortion
-- **droste** - Droste effect (recursive zoom)
+Starting with this input image <br>
 
-Each mapping has an effect and a scaling parameter to vary the ~magnitude of that effect.
+<img src="assets/input.jpeg" width="300" alt="Example transformation animation"> <br>
+a sampling of transformations goes as:
+
+| Mapping | Description | 0.5 | 1.5 | 2.5 |
+| ------ | ----------- | --- | --- | --- |
+| `mobius` | Mobius transformation | ![`mobius_05.png`](assets/mobius_05.png) | ![`mobius_15.png`](assets/mobius_15.png) | ![`mobius_25.png`](assets/mobius_25.png) |
+| `spiral` | Logarithmic spiral | ![`spiral_05.png`](assets/spiral_05.png) | ![`spiral_15.png`](assets/spiral_15.png) | ![`spiral_25.png`](assets/spiral_25.png) |
+| `joukowski` | Joukowski airfoil transformation | ![`joukowski_05.png`](assets/joukowski_05.png) | ![`joukowski_15.png`](assets/joukowski_15.png) | ![`joukowski_25.png`](assets/joukowski_25.png) |
+| `exp` | Complex exponential | ![`exp_05.png`](assets/exp_05.png) | ![`exp_15.png`](assets/exp_15.png) | ![`exp_25.png`](assets/exp_25.png) |
+| `log` | Complex logarithm | ![`log_05.png`](assets/log_05.png) | ![`log_15.png`](assets/log_15.png) | ![`log_25.png`](assets/log_25.png) |
+| `power` | Power mapping (z^n) | ![`power_05.png`](assets/power_05.png) | ![`power_15.png`](assets/power_15.png) | ![`power_25.png`](assets/power_25.png) |
+| `sin` | Complex sine | ![`sin_05.png`](assets/sin_05.png) | ![`sin_15.png`](assets/sin_15.png) | ![`sin_25.png`](assets/sin_25.png) |
+| `inversion` | Circle inversion (1/z) | ![`inversion_05.png`](assets/inversion_05.png) | ![`inversion_15.png`](assets/inversion_15.png) | ![`inversion_25.png`](assets/inversion_25.png) |
+| `swirl` | Swirl distortion | ![`swirl_05.png`](assets/swirl_05.png) | ![`swirl_15.png`](assets/swirl_15.png) | ![`swirl_25.png`](assets/swirl_25.png) |
+| `droste` | Droste effect (recursive zoom) | ![`droste_05.png`](assets/droste_05.png) | ![`droste_15.png`](assets/droste_15.png) | ![`droste_25.png`](assets/droste_25.png) |
 
 ## Installation
 
@@ -70,7 +77,7 @@ Note: MP4 output requires ffmpeg to be installed.
 ### Options
 
 | Option | Description |
-|--------|-------------|
+| ------ | ----------- |
 | `-o, --output` | Output image path (default: output.png) |
 | `-m, --mapping` | Conformal mapping to apply |
 | `-s, --scale` | Scale factor for complex plane (default: 2.0) |
