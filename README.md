@@ -4,7 +4,7 @@
 
 ## What
 
-Applies conformal (angle-preserving) mappings to images, creating a new iamge with those transformations applied, and (optinally) an animation of the process. (Also, technically the last two transformations are not actually conformal, but they're here now so)
+Applies conformal (angle-preserving) mappings to images, creating a new image with those transformations applied, and (optinally) an animation of the process. (Also, technically the last two transformations are not actually conformal, but they're here now so)
 
 ## Available Mappings
 
