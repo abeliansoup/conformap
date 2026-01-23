@@ -15,11 +15,11 @@ Starting with this input image <br>
 <img src="assets/input.jpeg" width="300" alt="Example transformation animation"> <br>
 a sampling of transformations goes as:
 
-| Mapping | Description | 0.5 | 1.5 | 2.5 |
+| Mapping | Description | `-s 0.5` | `-s 1.5` | `-s 2.5` |
 | ------ | ----------- | --- | --- | --- |
-| `mobius` | Mobius transformation | ![`mobius_05.png`](assets/mobius_05.png) | ![`mobius_15.png`](assets/mobius_15.png) | ![`mobius_25.png`](assets/mobius_25.png) |
+| `mobius` | Mobius transform | ![`mobius_05.png`](assets/mobius_05.png) | ![`mobius_15.png`](assets/mobius_15.png) | ![`mobius_25.png`](assets/mobius_25.png) |
 | `spiral` | Logarithmic spiral | ![`spiral_05.png`](assets/spiral_05.png) | ![`spiral_15.png`](assets/spiral_15.png) | ![`spiral_25.png`](assets/spiral_25.png) |
-| `joukowski` | Joukowski airfoil transformation | ![`joukowski_05.png`](assets/joukowski_05.png) | ![`joukowski_15.png`](assets/joukowski_15.png) | ![`joukowski_25.png`](assets/joukowski_25.png) |
+| `joukowski` | Joukowski airfoil transform | ![`joukowski_05.png`](assets/joukowski_05.png) | ![`joukowski_15.png`](assets/joukowski_15.png) | ![`joukowski_25.png`](assets/joukowski_25.png) |
 | `exp` | Complex exponential | ![`exp_05.png`](assets/exp_05.png) | ![`exp_15.png`](assets/exp_15.png) | ![`exp_25.png`](assets/exp_25.png) |
 | `log` | Complex logarithm | ![`log_05.png`](assets/log_05.png) | ![`log_15.png`](assets/log_15.png) | ![`log_25.png`](assets/log_25.png) |
 | `power` | Power mapping (z^n) | ![`power_05.png`](assets/power_05.png) | ![`power_15.png`](assets/power_15.png) | ![`power_25.png`](assets/power_25.png) |

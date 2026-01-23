@@ -35,14 +35,6 @@ ENV/
 .DS_Store
 Thumbs.db
 
-# Output files
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.mp4
-!example_*.png
-
 # Temporary files
 *.tmp
 *.temp

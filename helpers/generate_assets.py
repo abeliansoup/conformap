@@ -51,7 +51,7 @@ def _discover_mappings(conformal_script: Path) -> list[str]:
 
 
 def main() -> int:
-    repo_root = Path(__file__).resolve().parent
+    repo_root = Path(__file__).resolve().parent.parent
     conformal_script = repo_root / "conformal_map.py"
 
     parser = argparse.ArgumentParser(
@@ -89,6 +89,30 @@ def main() -> int:
         "--dry-run",
         action="store_true",
         help="Print commands without executing them",
+    )
+    parser.add_argument(
+        "--png-optimize",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Enable Pillow PNG optimize (default: enabled)",
+    )
+    parser.add_argument(
+        "--png-compress-level",
+        type=int,
+        default=9,
+        help="PNG compress_level 0-9 (default: 9, smallest/slower)",
+    )
+    parser.add_argument(
+        "--png-quantize",
+        type=int,
+        default=256,
+        help="Quantize PNG to N colors for much smaller files (0 disables). Default: 256",
+    )
+    parser.add_argument(
+        "--png-dither",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Enable dithering when quantizing (default: disabled, usually smaller)",
     )
     args = parser.parse_args()
 
@@ -136,6 +160,17 @@ def main() -> int:
             "-o",
             str(out_path),
         ]
+
+        # Aggressive PNG size reduction (lossy if quantize > 0).
+        if str(out_path).lower().endswith(".png"):
+            if args.png_optimize:
+                cmd.append("--png-optimize")
+            if args.png_compress_level is not None:
+                cmd.extend(["--png-compress-level", str(args.png_compress_level)])
+            if args.png_quantize and args.png_quantize > 0:
+                cmd.extend(["--png-quantize", str(args.png_quantize)])
+                if not args.png_dither:
+                    cmd.append("--png-no-dither")
 
         if args.dry_run:
             print(" ".join(cmd))

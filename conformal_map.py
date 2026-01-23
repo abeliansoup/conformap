@@ -143,6 +143,14 @@ def main():
                         help='Conformal mapping to apply')
     parser.add_argument('-s', '--scale', type=float, default=2.0,
                         help='Scale factor for complex plane mapping')
+    parser.add_argument('--png-optimize', action='store_true',
+                        help='When output is PNG, enable Pillow optimize=True')
+    parser.add_argument('--png-compress-level', type=int, default=None,
+                        help='When output is PNG, set compress_level (0-9). Higher = smaller/slower.')
+    parser.add_argument('--png-quantize', type=int, default=0,
+                        help='When output is PNG, quantize to N colors (e.g. 256) for much smaller files (lossy).')
+    parser.add_argument('--png-no-dither', action='store_true',
+                        help='When quantizing PNG, disable dithering.')
     parser.add_argument('-l', '--list', action='store_true', help='List available mappings')
     parser.add_argument('-g', '--gif', help='Output GIF path for animation')
     parser.add_argument('-n', '--frames', type=int, default=30, help='Number of frames for GIF animation')
@@ -204,7 +212,19 @@ def main():
     print("Applying conformal map...")
     result = apply_conformal_map(img_array, mapping, output_scale=args.scale)
     output_img = Image.fromarray(result)
-    output_img.save(args.output)
+    save_kwargs = {}
+    out_lower = str(args.output).lower()
+    if out_lower.endswith(".png"):
+        if args.png_quantize and args.png_quantize > 0:
+            dither = Image.Dither.NONE if args.png_no_dither else Image.Dither.FLOYDSTEINBERG
+            # FASTOCTREE is fast and good enough for photographic-ish images.
+            output_img = output_img.quantize(colors=args.png_quantize, method=Image.Quantize.FASTOCTREE, dither=dither)
+        if args.png_optimize:
+            save_kwargs["optimize"] = True
+        if args.png_compress_level is not None:
+            save_kwargs["compress_level"] = int(args.png_compress_level)
+
+    output_img.save(args.output, **save_kwargs)
     print(f"Saved {args.mapping} mapping to {args.output}")
 
 
