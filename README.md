@@ -6,7 +6,8 @@
 
 Applies conformal (angle-preserving) mappings to images, creating a new image with those transformations applied, and (optinally) an animation of the process. (Also, technically the last two transformations are not actually conformal, but they're here now so).
 
-![Example transformation animation](assets/transformation.gif)
+<br>
+<img src="assets/transformation.gif" width="500" alt="Example transformation animation"> <br>
 
 ## Available Mappings
 
